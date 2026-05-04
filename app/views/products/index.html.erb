@@ -1,0 +1,10 @@
+<h1>Shop</h1>
+
+<div class="products">
+  <% @products.each do |product| %>
+    <div class="product-card">
+      <h3><%= link_to product.name, product %></h3>
+      <p>$<%= product.price %></p>
+    </div>
+  <% end %>
+</div>

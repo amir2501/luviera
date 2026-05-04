@@ -1,0 +1,7 @@
+<h1>Your Cart</h1>
+
+<% @products.each do |product| %>
+  <div>
+    <p><%= product.name %> - $<%= product.price %></p>
+  </div>
+<% end %>

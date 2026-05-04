@@ -7,3 +7,8 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+Product.create!([
+                  { name: "Linen Shirt", description: "Premium summer shirt", price: 79.99, stock: 10 },
+                  { name: "Navy Shorts", description: "Elegant tailored shorts", price: 59.99, stock: 15 }
+])
