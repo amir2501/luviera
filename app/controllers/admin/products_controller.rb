@@ -1,11 +1,11 @@
 class Admin::ProductsController < ApplicationController
-  before_action :set_product, only: [:edit, :update, :destroy, :show]
 
   def index
     @products = Product.all
-  end
 
-  def show
+    @orders = Order.includes(:order_items).order(created_at: :desc)
+
+    @revenue = Order.sum(:total)
   end
 
   def new
@@ -16,35 +16,53 @@ class Admin::ProductsController < ApplicationController
     @product = Product.new(product_params)
 
     if @product.save
-      redirect_to admin_products_path, notice: "Product created"
+      redirect_to admin_products_path
     else
       render :new
     end
   end
 
   def edit
+    @product = Product.find(params[:id])
   end
 
   def update
+    @product = Product.find(params[:id])
+
     if @product.update(product_params)
-      redirect_to admin_products_path, notice: "Updated"
+      redirect_to admin_products_path
     else
       render :edit
     end
   end
 
   def destroy
-    @product.destroy
-    redirect_to admin_products_path, notice: "Deleted"
-  end
+    @product = Product.find(params[:id])
 
+    if @product.order_items.exists?
+
+      redirect_to admin_products_path,
+                  alert: "This product cannot be deleted because it exists in customer orders."
+
+    else
+
+      @product.destroy
+
+      redirect_to admin_products_path,
+                  notice: "Product deleted successfully."
+
+    end
+  end
   private
 
-  def set_product
-    @product = Product.find(params[:id])
+  def product_params
+    params.require(:product).permit(
+      :name,
+      :description,
+      :price,
+      :stock,
+      :image
+    )
   end
 
-  def product_params
-    params.require(:product).permit(:name, :description, :price, :stock, :image)
-  end
 end

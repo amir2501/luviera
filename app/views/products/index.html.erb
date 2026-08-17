@@ -1,15 +1,91 @@
-<h1>Shop</h1>
+<!-- HEADER -->
+<section class="px-6 lg:px-16 py-24 lg:py-32">
 
-<div class="products">
-  <% @products.each do |product| %>
-    <div>
-      <h3><%= link_to product.name, product %></h3>
+  <div class="max-w-4xl">
 
-      <% if product.image.attached? %>
-        <%= image_tag product.image, width: 200 %>
+    <p class="uppercase tracking-[0.4em] text-xs text-neutral-500 mb-8">
+      LUVIERA Collection
+    </p>
+
+    <h1 class="text-6xl lg:text-[7rem] leading-[0.95] font-light mb-10">
+      Shop
+    </h1>
+
+    <p class="text-lg lg:text-xl text-neutral-700 leading-relaxed max-w-2xl">
+      Timeless silhouettes shaped by Mediterranean summers,
+      refined tailoring,
+      and premium natural materials.
+    </p>
+
+  </div>
+
+</section>
+
+
+
+<!-- PRODUCTS -->
+<section class="pb-28">
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+
+    <% @products.each do |product| %>
+
+      <%= link_to product_path(product),
+                  class: "group block" do %>
+
+        <!-- IMAGE -->
+        <div class="relative overflow-hidden bg-stone-100">
+
+          <% if product.image.attached? %>
+
+            <%= image_tag product.image,
+                          class: "w-full h-[700px] lg:h-[850px] object-cover group-hover:scale-[1.02] transition duration-1000" %>
+
+          <% else %>
+
+            <div class="w-full h-[850px] bg-neutral-200"></div>
+
+          <% end %>
+
+          <!-- SUBTLE OVERLAY -->
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/[0.03] transition duration-700"></div>
+
+        </div>
+
+        <!-- INFO -->
+        <div class="px-6 lg:px-8 py-8">
+
+          <div class="flex items-start justify-between gap-8">
+
+            <div>
+
+              <p class="uppercase tracking-[0.3em] text-[11px] text-neutral-500 mb-4">
+                LUVIERA Capsule
+              </p>
+
+              <h2 class="text-3xl font-light leading-tight mb-3">
+                <%= product.name %>
+              </h2>
+
+              <p class="text-neutral-600 leading-relaxed max-w-sm">
+                Relaxed tailoring crafted from premium
+                Italian linen for warm-weather elegance.
+              </p>
+
+            </div>
+
+            <p class="text-sm pt-1 whitespace-nowrap">
+              $<%= product.price %>
+            </p>
+
+          </div>
+
+        </div>
+
       <% end %>
 
-      <p>$<%= product.price %></p>
-    </div>
-  <% end %>
-</div>
+    <% end %>
+
+  </div>
+
+</section>

@@ -1,0 +1,227 @@
+<!-- HERO -->
+<section class="relative min-h-[100vh] overflow-hidden">
+
+  <div class="grid lg:grid-cols-2 min-h-[100vh]">
+
+    <!-- LEFT -->
+    <div class="flex items-center justify-center px-10 lg:px-24 py-24">
+
+      <div class="max-w-xl">
+
+        <p class="uppercase tracking-[0.4em] text-xs text-neutral-500 mb-10">
+          LUVIERA — Summer 2026
+        </p>
+
+        <h1 class="text-6xl lg:text-[7rem] leading-[0.95] font-light mb-10">
+          Effortless<br>
+          by Nature
+        </h1>
+
+        <p class="text-lg leading-relaxed text-neutral-700 max-w-lg mb-14">
+          Refined summer silhouettes inspired by
+          Mediterranean living,
+          natural textures,
+          and timeless European elegance.
+        </p>
+
+        <%= link_to "Explore Collection",
+                    products_path,
+                    class: "inline-flex items-center border border-neutral-900 px-10 py-5 uppercase tracking-[0.25em] text-sm hover:bg-neutral-900 hover:text-white transition duration-300" %>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div>
+
+      <%= image_tag "hero.png",
+                    class: "w-full h-[100vh] object-cover" %>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- FEATURED PRODUCTS -->
+<section class="py-28 px-6 lg:px-16">
+
+  <div class="flex items-end justify-between mb-20">
+
+    <div>
+
+      <p class="uppercase tracking-[0.35em] text-xs text-neutral-500 mb-5">
+        New Arrivals
+      </p>
+
+      <h2 class="text-5xl lg:text-6xl font-light">
+        Featured Collection
+      </h2>
+
+    </div>
+
+    <%= link_to "View All",
+                products_path,
+                class: "hidden lg:block uppercase tracking-[0.25em] text-sm hover:text-neutral-500 transition" %>
+
+  </div>
+
+
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+    <% @products.each do |product| %>
+
+      <%= link_to product_path(product),
+                  class: "group block" do %>
+
+        <!-- IMAGE -->
+        <div class="overflow-hidden bg-stone-100">
+
+          <% if product.image.attached? %>
+
+            <%= image_tag product.image,
+                          class: "w-full h-[520px] object-cover group-hover:scale-[1.03] transition duration-700" %>
+
+          <% else %>
+
+            <div class="w-full h-[520px] bg-neutral-200"></div>
+
+          <% end %>
+
+        </div>
+
+        <!-- INFO -->
+        <div class="pt-6">
+
+          <div class="flex items-start justify-between gap-6">
+
+            <div>
+
+              <h3 class="text-2xl font-light mb-2">
+                <%= product.name %>
+              </h3>
+
+              <p class="uppercase tracking-[0.2em] text-xs text-neutral-500">
+                Italian Linen
+              </p>
+
+            </div>
+
+            <p class="text-sm pt-1 text-neutral-400">
+              $<%= product.price %>
+            </p>
+
+          </div>
+
+        </div>
+
+      <% end %>
+
+    <% end %>
+
+  </div>
+
+</section>
+
+
+
+<!-- BRAND STORY -->
+<section class="grid lg:grid-cols-2">
+
+  <!-- IMAGE -->
+  <div>
+
+    <%= image_tag "hero-with-car.png",
+                  class: "w-full h-[700px] object-cover" %>
+
+  </div>
+
+  <!-- TEXT -->
+  <div class="flex items-center px-10 lg:px-24 py-24 bg-stone-100">
+
+    <div class="max-w-xl">
+
+      <p class="uppercase tracking-[0.35em] text-xs text-neutral-500 mb-8">
+        Philosophy
+      </p>
+
+      <h2 class="text-5xl lg:text-6xl leading-[1.1] font-light mb-10">
+        Designed for
+        warm days,
+        slow movement,
+        and quiet elegance.
+      </h2>
+
+      <p class="text-lg leading-relaxed text-neutral-700 mb-8">
+        LUVIERA pieces are shaped by Mediterranean summers,
+        natural fabrics,
+        and a philosophy of understated luxury.
+      </p>
+
+      <p class="text-lg leading-relaxed text-neutral-700">
+        Every silhouette is intentionally relaxed,
+        refined,
+        and designed to remain timeless beyond seasonal trends.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- MATERIAL SECTION -->
+<section class="grid lg:grid-cols-2">
+
+  <!-- TEXT -->
+  <div class="order-1 lg:order-1 flex items-center px-10 lg:px-24 py-24">
+
+    <div class="max-w-xl">
+
+      <p class="uppercase tracking-[0.35em] text-xs text-neutral-500 mb-8">
+        Material Focus
+      </p>
+
+      <h2 class="text-5xl lg:text-6xl leading-[1.1] font-light mb-10">
+        Natural linen
+        selected for texture,
+        breathability,
+        and longevity.
+      </h2>
+
+      <p class="text-lg leading-relaxed text-neutral-700 mb-8">
+        Woven from premium flax fibers,
+        the fabric is chosen for its soft structure,
+        lightweight feel,
+        and elegant natural drape.
+      </p>
+
+      <p class="text-lg leading-relaxed text-neutral-700">
+        Over time the material softens beautifully,
+        developing character while preserving its refined appearance.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- IMAGE -->
+  <div class="order-2">
+
+    <!-- Desktop -->
+    <%= image_tag "material-desktop.png",
+                  class: "hidden lg:block w-full h-[800px] object-cover" %>
+
+    <!-- Mobile -->
+    <%= image_tag "material-mobile.png",
+                  class: "block lg:hidden w-full h-[600px] object-cover" %>
+
+  </div>
+
+</section>

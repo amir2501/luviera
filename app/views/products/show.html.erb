@@ -1,11 +1,267 @@
-<h1><%= @product.name %></h1>
+<!-- PRODUCT HERO -->
+<section class="grid lg:grid-cols-2 min-h-[100vh]">
 
-<% if @product.image.attached? %>
-  <%= image_tag @product.image, width: 300 %>
-<% end %>
+  <!-- IMAGE -->
+  <div class="bg-stone-100">
 
-<p><%= @product.description %></p>
-<p>$<%= @product.price %></p>
+    <% if @product.image.attached? %>
 
-<%= button_to "Add to Cart", add_to_cart_path(@product), method: :post %>
-<%= link_to "Back to Main Menu", products_path, class: "button-style" %>
+      <%= image_tag @product.image,
+                    class: "w-full h-[100vh] object-cover" %>
+
+    <% else %>
+
+      <div class="w-full h-[100vh] bg-neutral-200"></div>
+
+    <% end %>
+
+  </div>
+
+
+
+  <!-- PRODUCT INFO -->
+  <div class="flex items-center px-8 lg:px-24 py-20">
+
+    <div class="max-w-2xl">
+
+      <p class="uppercase tracking-[0.4em] text-xs text-neutral-500 mb-10">
+        LUVIERA Capsule
+      </p>
+
+      <h1 class="text-6xl lg:text-[7rem] leading-[0.95] font-light mb-10">
+        <%= @product.name %>
+      </h1>
+
+      <p class="text-3xl font-light mb-14">
+        $<%= @product.price %>
+      </p>
+
+      <p class="text-lg lg:text-xl leading-relaxed text-neutral-700 mb-16 max-w-xl">
+        <%= @product.description %>
+      </p>
+
+      <!-- CTA -->
+      <div class="flex flex-col sm:flex-row gap-4">
+
+        <%= button_to "Add to Cart",
+                      add_to_cart_path(@product),
+                      method: :post,
+                      class: "border border-neutral-900 bg-neutral-900 text-white px-10 py-5 uppercase tracking-[0.25em] text-sm hover:bg-transparent hover:text-neutral-900 transition duration-300" %>
+
+        <%= link_to "Back",
+                    products_path,
+                    class: "border border-neutral-300 px-10 py-5 uppercase tracking-[0.25em] text-sm text-center hover:bg-stone-100 transition duration-300" %>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- FABRIC STORY -->
+<section class="grid lg:grid-cols-2 min-h-[90vh]">
+
+  <!-- IMAGE -->
+  <div>
+
+    <%= image_tag "material-detail.png",
+                  class: "w-full h-[90vh] object-cover" %>
+
+  </div>
+
+  <!-- TEXT -->
+  <div class="flex items-center px-8 lg:px-24 py-24 bg-stone-100">
+
+    <div class="max-w-2xl">
+
+      <p class="uppercase tracking-[0.35em] text-xs text-neutral-500 mb-8">
+        Material
+      </p>
+
+      <h2 class="text-5xl lg:text-6xl leading-[1.05] font-light mb-12">
+        Italian linen selected
+        for texture,
+        softness,
+        and breathability.
+      </h2>
+
+      <p class="text-xl leading-relaxed text-neutral-700 mb-10">
+        Woven using premium flax fibers sourced from Europe,
+        the fabric is developed specifically for warm-weather tailoring
+        and natural summer movement.
+      </p>
+
+      <p class="text-lg leading-relaxed text-neutral-700 mb-10">
+        Its lightweight construction allows airflow while maintaining
+        an elegant drape and refined structure rarely found in
+        mass-produced garments.
+      </p>
+
+      <p class="text-lg leading-relaxed text-neutral-700">
+        Over time the material softens naturally,
+        developing character and texture unique to the wearer.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ORIGIN -->
+<section class="grid lg:grid-cols-2 min-h-[90vh]">
+
+  <!-- TEXT -->
+  <div class="order-2 lg:order-1 flex items-center px-8 lg:px-24 py-24">
+
+    <div class="max-w-2xl">
+
+      <p class="uppercase tracking-[0.35em] text-xs text-neutral-500 mb-8">
+        Origin
+      </p>
+
+      <h2 class="text-5xl lg:text-6xl leading-[1.05] font-light mb-12">
+        Produced with
+        family-owned textile mills
+        in Northern Italy.
+      </h2>
+
+      <p class="text-xl leading-relaxed text-neutral-700 mb-10">
+        The fabric partners behind this collection specialize
+        in small-batch weaving and refined textile finishing
+        developed through generations of craftsmanship.
+      </p>
+
+      <p class="text-lg leading-relaxed text-neutral-700 mb-10">
+        Instead of industrial-scale production,
+        the focus remains on consistency,
+        natural finishing methods,
+        and long-term fabric quality.
+      </p>
+
+      <p class="text-lg leading-relaxed text-neutral-700">
+        The result is a material with depth,
+        softness,
+        and subtle imperfections that feel authentically human.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- IMAGE -->
+  <div class="order-1 lg:order-2">
+
+    <%= image_tag "origins.png",
+                  class: "w-full h-[90vh] object-cover" %>
+
+  </div>
+
+</section>
+
+
+
+<!-- CRAFTSMANSHIP -->
+<section class="grid lg:grid-cols-2 min-h-[90vh]">
+
+  <!-- IMAGE -->
+  <div>
+
+    <%= image_tag "craftmanship.png",
+                  class: "w-full h-[90vh] object-cover" %>
+
+  </div>
+
+  <!-- TEXT -->
+  <div class="flex items-center px-8 lg:px-24 py-24 bg-stone-100">
+
+    <div class="max-w-2xl">
+
+      <p class="uppercase tracking-[0.35em] text-xs text-neutral-500 mb-8">
+        Craftsmanship
+      </p>
+
+      <h2 class="text-5xl lg:text-6xl leading-[1.05] font-light mb-12">
+        Relaxed tailoring
+        shaped with precision
+        and restraint.
+      </h2>
+
+      <p class="text-xl leading-relaxed text-neutral-700 mb-10">
+        Every silhouette is designed to balance movement,
+        structure,
+        and understated elegance without unnecessary detailing.
+      </p>
+
+      <p class="text-lg leading-relaxed text-neutral-700 mb-10">
+        The proportions are intentionally relaxed,
+        allowing the garment to feel effortless while maintaining
+        a refined architectural shape.
+      </p>
+
+      <p class="text-lg leading-relaxed text-neutral-700">
+        Construction focuses on longevity and comfort
+        rather than seasonal trends or excessive branding.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- PHILOSOPHY -->
+<section class="grid lg:grid-cols-2 min-h-[90vh]">
+
+  <!-- TEXT -->
+  <div class="order-2 lg:order-1 flex items-center px-8 lg:px-24 py-24">
+
+    <div class="max-w-2xl">
+
+      <p class="uppercase tracking-[0.35em] text-xs text-neutral-500 mb-8">
+        Philosophy
+      </p>
+
+      <h2 class="text-5xl lg:text-6xl leading-[1.05] font-light mb-12">
+        Designed for longevity,
+        not trend cycles.
+      </h2>
+
+      <p class="text-xl leading-relaxed text-neutral-700 mb-10">
+        The value of the garment comes from fabric quality,
+        sourcing,
+        tailoring precision,
+        and timeless wearability.
+      </p>
+
+      <p class="text-lg leading-relaxed text-neutral-700 mb-10">
+        Every component is selected to age beautifully
+        and remain relevant beyond seasonal consumption.
+      </p>
+
+      <p class="text-lg leading-relaxed text-neutral-700">
+        Rather than chasing trends,
+        LUVIERA pieces are created to become long-term wardrobe essentials.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- IMAGE -->
+  <div class="order-1 lg:order-2">
+
+    <%= image_tag "philosophy.png",
+                  class: "w-full h-[90vh] object-cover" %>
+
+  </div>
+
+</section>

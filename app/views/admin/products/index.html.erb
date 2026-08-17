@@ -1,18 +1,367 @@
-<h1>Admin Products</h1>
+<!-- ADMIN HEADER -->
+<section class="px-6 lg:px-16 py-20 border-b border-neutral-300">
 
-<%= link_to "New Product", new_admin_product_path %>
+  <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
 
-<% @products.each do |product| %>
-  <div style="margin-bottom:20px;">
-    <h3><%= product.name %></h3>
+    <div>
 
-    <% if product.image.attached? %>
-      <%= image_tag product.image, width: 150 %>
+      <p class="uppercase tracking-[0.4em] text-xs text-neutral-500 mb-6">
+        LUVIERA Admin
+      </p>
+
+      <h1 class="text-5xl lg:text-7xl leading-[1] font-light">
+        Dashboard
+      </h1>
+
+    </div>
+
+    <%= link_to "New Product",
+                new_admin_product_path,
+                class: "border border-neutral-900 px-8 py-4 uppercase tracking-[0.25em] text-sm hover:bg-neutral-900 hover:text-white transition duration-300" %>
+
+  </div>
+
+</section>
+
+
+
+<!-- STATS -->
+<section class="grid grid-cols-2 lg:grid-cols-4 border-b border-neutral-300">
+
+  <!-- PRODUCTS -->
+  <div class="p-8 lg:p-12 border-r border-neutral-300">
+
+    <p class="uppercase tracking-[0.25em] text-xs text-neutral-500 mb-6">
+      Products
+    </p>
+
+    <p class="text-5xl font-light">
+      <%= Product.count %>
+    </p>
+
+  </div>
+
+
+
+  <!-- INVENTORY -->
+  <div class="p-8 lg:p-12 border-r border-neutral-300">
+
+    <p class="uppercase tracking-[0.25em] text-xs text-neutral-500 mb-6">
+      Inventory
+    </p>
+
+    <p class="text-5xl font-light">
+      <%= Product.sum(:stock) %>
+    </p>
+
+  </div>
+
+
+
+  <!-- REVENUE -->
+  <div class="p-8 lg:p-12 border-r border-neutral-300">
+
+    <p class="uppercase tracking-[0.25em] text-xs text-neutral-500 mb-6">
+      Revenue
+    </p>
+
+    <p class="text-5xl font-light">
+      $<%= @revenue.to_i %>
+    </p>
+
+    <p class="text-sm text-neutral-500 mt-4">
+      Total store revenue
+    </p>
+
+  </div>
+
+
+
+  <!-- ORDERS -->
+  <div class="p-8 lg:p-12">
+
+    <p class="uppercase tracking-[0.25em] text-xs text-neutral-500 mb-6">
+      Orders
+    </p>
+
+    <p class="text-5xl font-light">
+      <%= Order.count %>
+    </p>
+
+    <p class="text-sm text-neutral-500 mt-4">
+      Completed purchases
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- RECENT ORDERS -->
+<section>
+
+  <div class="px-6 lg:px-16 py-20 border-b border-neutral-300">
+
+    <p class="uppercase tracking-[0.35em] text-xs text-neutral-500 mb-6">
+      Orders
+    </p>
+
+    <h2 class="text-5xl font-light">
+      Recent Orders
+    </h2>
+
+  </div>
+
+
+
+  <% if @orders.any? %>
+
+    <% @orders.each do |order| %>
+
+      <div class="grid lg:grid-cols-[220px_1fr_auto] border-b border-neutral-300">
+
+        <!-- ORDER NUMBER -->
+        <div class="bg-stone-100 flex items-center justify-center p-10">
+
+          <div>
+
+            <p class="uppercase tracking-[0.25em] text-xs text-neutral-500 mb-4">
+              Order
+            </p>
+
+            <p class="text-3xl font-light">
+              #<%= order.id %>
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- ORDER INFO -->
+        <div class="p-8 lg:p-12">
+
+          <div class="mb-10">
+
+            <p class="uppercase tracking-[0.25em] text-xs text-neutral-500 mb-5">
+              Purchased Items
+            </p>
+
+            <div class="space-y-4">
+
+              <% order.order_items.each do |item| %>
+
+                <div class="flex justify-between gap-6">
+
+                  <p class="text-lg">
+                    <%= item.product.name %>
+                  </p>
+
+                  <p class="text-neutral-500">
+                    $<%= item.price %>
+                  </p>
+
+                </div>
+
+              <% end %>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="flex flex-wrap gap-10 text-sm uppercase tracking-[0.2em]">
+
+            <div>
+
+              <p class="text-neutral-500 mb-2">
+                Status
+              </p>
+
+              <p>
+                <%= order.status %>
+              </p>
+
+            </div>
+
+            <div>
+
+              <p class="text-neutral-500 mb-2">
+                Total
+              </p>
+
+              <p>
+                $<%= order.total %>
+              </p>
+
+            </div>
+
+            <div>
+
+              <p class="text-neutral-500 mb-2">
+                Created
+              </p>
+
+              <p>
+                <%= order.created_at.strftime("%d %b %Y") %>
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- STATUS -->
+        <div class="p-8 lg:p-12 border-t lg:border-t-0 lg:border-l border-neutral-300 flex items-center">
+
+          <div>
+
+            <p class="uppercase tracking-[0.25em] text-xs text-neutral-500 mb-4">
+              Payment
+            </p>
+
+            <p class="text-lg font-light">
+              Pending
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
     <% end %>
 
-    <p>$<%= product.price %></p>
+  <% else %>
 
-    <%= link_to "Edit", edit_admin_product_path(product) %> |
-    <%= link_to "Delete", admin_product_path(product), method: :delete, data: { confirm: "Are you sure?" } %>
+    <div class="px-6 lg:px-16 py-24 border-b border-neutral-300">
+
+      <p class="text-neutral-500 text-lg">
+        No orders yet.
+      </p>
+
+    </div>
+
+  <% end %>
+
+</section>
+
+<!-- PRODUCTS TABLE -->
+<section>
+  <div class="px-6 lg:px-16 py-20 border-b border-neutral-300">
+
+    <p class="uppercase tracking-[0.35em] text-xs text-neutral-500 mb-6">
+      Products
+    </p>
+
+    <h2 class="text-5xl font-light">
+      All Products
+    </h2>
+
   </div>
-<% end %>
+  <% @products.each do |product| %>
+
+    <div class="grid lg:grid-cols-[220px_1fr_auto] border-t border-neutral-300">
+
+      <!-- IMAGE -->
+      <div class="bg-stone-100">
+
+        <% if product.image.attached? %>
+
+          <%= image_tag product.image,
+                        class: "w-full h-[260px] object-cover" %>
+
+        <% else %>
+
+          <div class="w-full h-[260px] bg-neutral-200"></div>
+
+        <% end %>
+
+      </div>
+
+
+
+      <!-- INFO -->
+      <div class="p-8 lg:p-12 flex flex-col justify-between">
+
+        <div>
+
+          <p class="uppercase tracking-[0.25em] text-xs text-neutral-500 mb-5">
+            LUVIERA Product
+          </p>
+
+          <h2 class="text-4xl font-light mb-6">
+            <%= product.name %>
+          </h2>
+
+          <p class="text-neutral-700 leading-relaxed max-w-2xl">
+            <%= product.description.presence || "No description added yet." %>
+          </p>
+
+        </div>
+
+
+
+        <div class="flex flex-wrap gap-10 mt-10 text-sm uppercase tracking-[0.2em]">
+
+          <div>
+            <p class="text-neutral-500 mb-2">
+              Price
+            </p>
+
+            <p>
+              $<%= product.price %>
+            </p>
+          </div>
+
+          <div>
+            <p class="text-neutral-500 mb-2">
+              Stock
+            </p>
+
+            <p>
+              <%= product.stock %>
+            </p>
+          </div>
+
+          <div>
+            <p class="text-neutral-500 mb-2">
+              Status
+            </p>
+
+            <p>
+              <%= product.stock.to_i > 0 ? "In Stock" : "Sold Out" %>
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ACTIONS -->
+      <div class="p-8 lg:p-12 flex lg:flex-col gap-4 border-t lg:border-t-0 lg:border-l border-neutral-300">
+
+        <%= link_to "Edit",
+                    edit_admin_product_path(product),
+                    class: "border border-neutral-300 px-6 py-4 uppercase tracking-[0.25em] text-xs hover:bg-stone-100 transition text-center" %>
+
+        <%= button_to "Delete",
+                      admin_product_path(product),
+                      method: :delete,
+                      data: { turbo_confirm: "Are you sure?" },
+                      class: "border border-red-200 text-red-500 px-6 py-4 uppercase tracking-[0.25em] text-xs hover:bg-red-50 transition text-center" %>
+
+      </div>
+
+    </div>
+
+  <% end %>
+
+</section>
